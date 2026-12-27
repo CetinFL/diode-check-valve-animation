@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diode as a Check Valve</title>
+<style>:root{--color-text-primary:#1f2933;--color-text-secondary:#5b6573;--color-background-primary:#ffffff;--color-background-secondary:#f3f5f8;--color-border-tertiary:#d5dae1;--color-negative-primary:#c0392b;--color-positive-primary:#2e8b57;--color-warning-primary:#b8620e;--font-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--border-radius-md:8px}
+body{margin:0;background:#fff;display:flex;justify-content:center;padding:24px 12px}.wrap{width:100%;max-width:760px;font-family:var(--font-sans);color:var(--color-text-primary)}h1{font-size:20px;font-weight:600;margin:0 0 4px}.hint{font-size:13px;color:var(--color-text-secondary);margin:0 0 12px}.ro div{font-size:13px!important}.ro span{font-size:17px!important}</style></head><body><div class="wrap">
+<h1>Diode as a Check Valve</h1><p class="hint">Drag the dial to change the voltage V_AK. Forward above 0.7 V the flap opens; in reverse it is pressed shut.</p>
+<style>
+.dw{font-family:var(--font-sans);color:var(--color-text-primary)}
+.dw svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}
+.ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin-top:6px}
+.ro div{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:6px 8px;font-size:12px;color:var(--color-text-secondary)}
+.ro span{display:block;font-size:15px;font-weight:500;color:var(--color-text-primary)}
+#st{font-weight:600}
+.grab{cursor:grab}
+</style>
+<div class="dw">
+<svg id="dv" viewBox="0 0 480 380" role="img">
+<title>Diode as a check valve: drag the voltage dial to change the pressure difference between anode and cathode tanks</title>
+<rect x="20" y="50" width="80" height="140" rx="5" fill="none" stroke="#8a94a3" stroke-width="1.5"/>
+<rect id="wA" x="21" y="120" width="78" height="69" rx="4" fill="#3b8fd9" opacity="0.35"/>
+<rect x="380" y="50" width="80" height="140" rx="5" fill="none" stroke="#8a94a3" stroke-width="1.5"/>
+<rect id="wK" x="381" y="120" width="78" height="69" rx="4" fill="#3b8fd9" opacity="0.35"/>
+<text x="60" y="40" text-anchor="middle" font-size="11" fill="var(--color-text-secondary)">Anode side</text>
+<text x="420" y="40" text-anchor="middle" font-size="11" fill="var(--color-text-secondary)">Cathode side</text>
+<rect x="100" y="168" width="280" height="22" fill="#8a94a3" opacity="0.18" stroke="#8a94a3" stroke-width="1"/>
+<polygon points="200,128 200,230 268,179" fill="#8a94a3" opacity="0.12" stroke="#5b6573" stroke-width="2" stroke-linejoin="round"/>
+<rect x="268" y="128" width="12" height="102" rx="2" fill="#5b6573"/>
+<rect x="268" y="168" width="12" height="22" fill="#e9edf2"/>
+<g id="flap"><rect x="280" y="166" width="7" height="26" rx="2" fill="#d9534f"/></g>
+<circle cx="283.5" cy="166" r="3" fill="#8a2a26"/>
+<g id="drops"></g>
+<circle cx="150" cy="215" r="12" fill="var(--color-background-primary)" stroke="#3b8fd9" stroke-width="1.5"/><text x="150" y="220" text-anchor="middle" font-size="13" font-weight="600" fill="var(--color-text-primary)">A</text>
+<circle cx="330" cy="215" r="12" fill="var(--color-background-primary)" stroke="#3b8fd9" stroke-width="1.5"/><text x="330" y="220" text-anchor="middle" font-size="13" font-weight="600" fill="var(--color-text-primary)">K</text>
+<text x="240" y="112" text-anchor="middle" font-size="11" fill="var(--color-text-secondary)">Check valve (flap)</text>
+<text id="tI" x="240" y="92" text-anchor="middle" font-size="12" font-weight="600" fill="#1f6fb8">I</text>
+<g id="gauge" class="grab">
+<path d="M40 345 A60 60 0 0 1 160 345 Z" fill="var(--color-background-secondary)" stroke="#8a94a3" stroke-width="1"/>
+<g id="ticks"></g>
+<line id="needle" x1="100" y1="345" x2="100" y2="295" stroke="#d9534f" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="100" cy="345" r="4" fill="#5b6573"/>
+</g>
+<text id="tV" x="168" y="342" text-anchor="start" font-size="12" font-weight="600" fill="var(--color-text-primary)">0.0 V</text>
+<text x="100" y="366" text-anchor="middle" font-size="11" fill="var(--color-text-secondary)">Voltage V_AK (drag dial)</text>
+<line x1="300" y1="350" x2="462" y2="350" stroke="#8a94a3" stroke-width="1"/>
+<line x1="380" y1="246" x2="380" y2="354" stroke="#8a94a3" stroke-width="1"/>
+<line x1="398.7" y1="244" x2="398.7" y2="354" stroke="#e0a030" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="401" y="244" font-size="9" fill="#b07a10">0.7 V</text>
+<path id="curve" fill="none" stroke="#3b8fd9" stroke-width="2"/>
+<circle id="pt" r="5" fill="#d9534f"/>
+<text x="462" y="364" text-anchor="end" font-size="10" fill="var(--color-text-secondary)">V</text>
+<text x="372" y="254" text-anchor="end" font-size="10" fill="var(--color-text-secondary)">I</text>
+<text x="304" y="364" font-size="10" fill="var(--color-text-secondary)">−3</text>
+<text x="300" y="276" font-size="10" fill="var(--color-text-secondary)">I–V curve</text>
+</svg>
+<div class="ro">
+<div>V<sub>AK</sub> (dial)<span id="r1"></span></div>
+<div>Current I<span id="r2"></span></div>
+<div>Flap<span id="r3"></span></div>
+<div>State<span id="st"></span></div>
+</div>
+</div>
+<script>
+(function(){
+const VT=0.7,R=100,VMIN=-3,VMAX=3;
+const sv=document.getElementById('dv'),ns='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const tk=$('ticks');
+for(let v=-3;v<=3;v+=0.5){const th=Math.PI*(1-(v-VMIN)/(VMAX-VMIN));const c=Math.cos(th),s=Math.sin(th);const big=Number.isInteger(v);
+ const l=document.createElementNS(ns,'line');l.setAttribute('x1',100+(big?48:52)*c);l.setAttribute('y1',345-(big?48:52)*s);l.setAttribute('x2',100+58*c);l.setAttribute('y2',345-58*s);l.setAttribute('stroke',v>=VT?'#3b8fd9':'#8a94a3');l.setAttribute('stroke-width',big?1.5:1);tk.appendChild(l);
+ if(big&&v!==0&&Math.abs(v)!==3){const t=document.createElementNS(ns,'text');t.setAttribute('x',100+38*c);t.setAttribute('y',349-38*s);t.setAttribute('text-anchor','middle');t.setAttribute('font-size','9');t.setAttribute('fill','var(--color-text-secondary)');t.textContent=(v>0?'+':'')+v;tk.appendChild(t)}}
+function cur(v){if(v<=0.5)return 0;if(v<VT)return 0.4*Math.pow((v-0.5)/0.2,2);return 0.4+(v-VT)/R*1000}
+const gx=v=>380+v*26.7,gy=i=>350-i*4;
+let d='';for(let v=-3;v<=3.001;v+=0.05)d+=(d?'L':'M')+gx(v).toFixed(1)+' '+gy(cur(v)).toFixed(1);
+$('curve').setAttribute('d',d);
+const N=28,dr=[];
+for(let i=0;i<N;i++){const c=document.createElementNS(ns,'circle');c.setAttribute('r','4');c.setAttribute('fill','#3b8fd9');$('drops').appendChild(c);dr.push(c)}
+let V=1.5,I=0,off=0,t0=0;
+function upd(){
+ I=cur(V);
+ let st,col,fl;
+ if(V<0){st='Reverse bias (blocks)';col='var(--color-negative-primary)';fl='Pressed shut'}
+ else if(V<VT){st='Below threshold';col='var(--color-warning-primary)';fl=I>0.01?'Barely open':'Closed'}
+ else{st='Forward bias (conducts)';col='var(--color-positive-primary)';fl='Open'}
+ const Itxt=V<0?'≈ 0 (nA leakage)':I.toFixed(1)+' mA';
+ $('r1').textContent=(V>0?'+':'')+V.toFixed(1)+' V';$('r2').textContent=Itxt;$('r3').textContent=fl;
+ const s=$('st');s.textContent=st;s.style.color=col;
+ $('tI').textContent='I = '+Itxt;
+ $('tV').textContent=(V>0?'+':'')+V.toFixed(1)+' V';
+ const ang=Math.min(70,I/23*70+(I>0?8:0));
+ $('flap').setAttribute('transform','rotate('+(-ang).toFixed(1)+' 283.5 166)');
+ const hA=69+V*14,hK=69-V*14;
+ $('wA').setAttribute('y',(189-hA).toFixed(1));$('wA').setAttribute('height',hA.toFixed(1));
+ $('wK').setAttribute('y',(189-hK).toFixed(1));$('wK').setAttribute('height',hK.toFixed(1));
+ const th=Math.PI*(1-(V-VMIN)/(VMAX-VMIN));$('needle').setAttribute('x2',(100+46*Math.cos(th)).toFixed(1));$('needle').setAttribute('y2',(345-46*Math.sin(th)).toFixed(1));
+ $('pt').setAttribute('cx',gx(V).toFixed(1));$('pt').setAttribute('cy',gy(I).toFixed(1));
+}
+function pt(e){const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(sv.getScreenCTM().inverse())}
+let drag=false;
+$('gauge').addEventListener('pointerdown',e=>{drag=true;sv.setPointerCapture(e.pointerId);move(e);e.preventDefault()});
+function move(e){if(!drag)return;const p=pt(e);let th=Math.atan2(345-p.y,p.x-100)*180/Math.PI;if(th<-90)th=180;th=Math.max(0,Math.min(180,th));V=Math.round((VMIN+(180-th)/180*(VMAX-VMIN))*10)/10;upd();if(reduce)tick(performance.now())}
+sv.addEventListener('pointermove',move);sv.addEventListener('pointerup',()=>drag=false);sv.addEventListener('pointercancel',()=>drag=false);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last=performance.now();
+function tick(t){
+ const dt=Math.min(50,t-last)/1000;last=t;t0+=dt;
+ const f=Math.min(1,I/23);
+ off+=dt*(f>0?40+f*160:0);
+ const L=280,vis=V<0?6:Math.round(f*N),step=Math.max(1,Math.round(N/Math.max(vis,1)));
+ for(let i=0;i<N;i++){const c=dr[i];let x,on;
+  if(V<0){x=292+(i%6)*15+Math.sin(t0*8+i)*2;on=i<6;}
+  else{x=100+((off+i*L/N)%L);on=vis>0&&i%step===0;}
+  c.setAttribute('cx',x.toFixed(1));c.setAttribute('cy',179);c.setAttribute('opacity',on?0.9:0)}
+ if(!reduce)requestAnimationFrame(tick);
+}
+upd();requestAnimationFrame(tick);
+})();
+</script>
+</div></body></html>
